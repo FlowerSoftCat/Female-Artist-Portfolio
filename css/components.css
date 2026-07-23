@@ -1,0 +1,710 @@
+/* ============================================================
+   components.css — 卡片、轮播、网格、灯箱、渐变占位图
+   ============================================================ */
+
+/* ---------- 卡片网格 ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px;
+}
+.card-grid-works {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+}
+/* ---------- 演员网格列数 ---------- */
+.card-grid.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.card-grid.grid-5 { grid-template-columns: repeat(5, 1fr); }
+.card-grid.grid-6 { grid-template-columns: repeat(6, 1fr); }
+
+/* ---------- 首页收藏轮播容器 ---------- */
+/* ---------- 首页多轮播布局 ---------- */
+.home-fav-carousel {
+  position: relative;
+  width: 100%;
+  /* 默认高度用于大型轮播；可通过 .mini 或 .main 覆盖 */
+  height: 400px;
+  margin-bottom: 24px;
+  border-radius: var(--radius, 16px);
+  overflow: hidden;
+}
+
+/* 小尺寸轮播（左/右） */
+.home-fav-carousel.mini {
+  height: 200px;
+  margin-bottom: 0;
+}
+
+/* 主轮播（居中） */
+.home-fav-carousel.main {
+  flex: 1;
+  margin: 0;
+}
+
+/* 首页轮播区域布局容器 */
+.home-fav-area {
+  display: flex;
+  flex-wrap: wrap; /* allow wrapping on small widths / zoom */
+  gap: 0;
+  align-items: stretch;
+  margin-bottom: 24px;
+  /* Ensure the area takes the height of the central carousel */
+}
+
+/* Carousel controls container */
+.carousel-controls {
+  margin: 12px 0;
+  display: flex;
+  gap: 8px;
+}
+ .home-fav-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1 1 200px; /* flexible width for side carousels */
+  min-width: 150px;
+  max-width: 200px;
+  margin: 0; /* removed side margins to eliminate whitespace */
+  justify-content: space-between; /* align top and bottom carousels */
+  height: 100%; /* make column fill the full height of the container */
+}
+
+/* 首页轮播的图片展示方式（保持完整显示） */
+@media (max-width: 760px) {
+  .home-fav-column {
+    flex: 1 1 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
+.home-fav-carousel .gradient-cover img { object-fit: contain; }
+
+/* 演员预览图管理 */
+.preview-mgmt {
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid var(--border, #ccc);
+  border-radius: var(--radius, 4px);
+}
+.preview-mgmt h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--text-primary, #333);
+}
+.preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.preview-item {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: var(--radius, 4px);
+}
+.preview-item img.preview-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.preview-item input.preview-checkbox {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 5;
+  width: 16px;
+  height: 16px;
+}
+
+
+/* 中央大轮播使用覆盖模式，填满空白 */
+.home-fav-carousel.main .gradient-cover img { object-fit: cover; }
+.home-fav-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+  text-align: center;
+  color: var(--text-dim, #888);
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--surface, #f4f4f5);
+  border: 1.5px dashed var(--border, #ddd);
+  border-radius: var(--radius, 16px);
+}
+/* 收藏切换按钮（卡片右下角 ★） */
+.fav-toggle {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 7;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s var(--ease), transform 0.15s var(--ease);
+}
+.fav-toggle:hover { transform: scale(1.1); background: rgba(0, 0, 0, 0.6); }
+.fav-toggle.active { background: var(--primary, #408c5d); color: #fff; }
+
+/* Add button to add work to homepage carousel */
+.add-home-btn {
+  position: absolute;
+  bottom: 8px;
+  right: 8px; /* moved to bottom-right to avoid conflict with title */
+  z-index: 8;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.add-home-btn:hover { background: rgba(0, 0, 0, 0.6); }
+.card-grid-works.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.card-grid-works.grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.card-grid-works.grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+/* ---------- 演员详情页统计信息 ---------- */
+.detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.stat-item {
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 600;
+}
+.detail-location {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease),
+    border-color 0.28s var(--ease);
+  will-change: transform;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
+}
+
+/* 卡片图片区 */
+.card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.card-media-works { aspect-ratio: 3 / 2; }
+
+/* 渐变占位图 */
+.gradient-cover {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.gradient-cover img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+
+/* 无图时居中文字标签 */
+.gradient-cover.no-image .gradient-cover-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  z-index: 3;
+  max-width: 90%;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 首页侧轮播无图标签字号略小 */
+.home-fav-carousel:not(.main) .gradient-cover.no-image .gradient-cover-label {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* 卡片信息区 */
+.card-body {
+  padding: 10px 12px 12px;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 2px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+}
+.card-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.card-tags .tag { font-size: 11px; padding: 2px 8px; }
+
+/* 分类标签角标 */
+.card-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(31, 29, 43, 0.7);
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+.card-badge.gif-badge {
+  top: auto; bottom: 10px; right: 10px; left: auto;
+  background: rgba(255, 107, 53, 0.85);
+}
+/* 平台角标：左下角 */
+.card-badge-platform {
+  top: auto; bottom: 10px; left: 10px;
+  background: rgba(74, 144, 226, 0.78);
+}
+
+/* ---------- 轮播 ---------- */
+.carousel {
+  position: absolute;
+  inset: 0;
+}
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.carousel-slide.active { opacity: 1; }
+
+/* 轮播控制（悬停显示） */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.25s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.carousel:hover .carousel-arrow, .card:hover .carousel-arrow { opacity: 1; }
+.carousel-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.1); }
+.carousel-arrow:active { transform: translateY(-50%) scale(0.95); }
+.carousel-arrow.prev { left: 8px; }
+.carousel-arrow.next { right: 8px; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+.carousel:hover .carousel-dots, .card:hover .carousel-dots { opacity: 1; }
+.carousel-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.22s var(--ease);
+}
+.carousel-dot.active {
+  background: #fff;
+  width: 18px;
+  border-radius: 4px;
+}
+.carousel-dot:hover { background: rgba(255, 255, 255, 0.8); }
+
+/* ---------- 灯箱 ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(15, 13, 25, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lbFadeIn 0.3s var(--ease);
+}
+.lightbox.closing { animation: lbFadeOut 0.3s var(--ease) forwards; }
+@keyframes lbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lbFadeOut { to { opacity: 0; } }
+
+.lightbox-content {
+  max-width: 90vw;
+  max-height: 84vh;
+  position: relative;
+  animation: lbZoom 0.35s var(--ease-bounce);
+}
+@keyframes lbZoom {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lightbox-content .gradient-cover {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.lightbox-content img {
+  max-width: 90vw;
+  max-height: 84vh;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  box-shadow: var(--shadow-lg);
+}
+.lightbox-gif-flag {
+  position: absolute;
+  top: 12px; right: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--primary);
+  color: #fff;
+}
+
+.lightbox-close, .lightbox-prev, .lightbox-next {
+  position: absolute;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s var(--ease);
+  z-index: 5;
+}
+.lightbox-close {
+  top: 24px; right: 30px;
+  width: 44px; height: 44px;
+  font-size: 30px;
+  opacity: 0.7;
+}
+.lightbox-close:hover { opacity: 1; transform: rotate(90deg); }
+.lightbox-prev, .lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px; height: 56px;
+  font-size: 40px;
+  opacity: 0.6;
+}
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-prev:hover, .lightbox-next:hover { opacity: 1; transform: translateY(-50%) scale(1.12); }
+.lightbox-counter {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+/* ---------- 画廊缩略图 ---------- */
+.gallery-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all 0.25s var(--ease);
+}
+.gallery-thumb:hover {
+  transform: scale(1.04);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
+}
+.gallery-thumb .gradient-cover { transition: transform 0.4s var(--ease); }
+.gallery-thumb:hover .gradient-cover { transform: scale(1.08); }
+
+/* ---------- 搜索候选列表 ---------- */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  max-height: 380px;
+  overflow-y: auto;
+  z-index: 110;
+  animation: fadeSlideDown 0.2s var(--ease);
+}
+.search-empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+  border-bottom: 1px solid var(--border);
+}
+.search-item:last-child { border-bottom: none; }
+.search-item.active, .search-item:hover { background: var(--primary-soft); }
+.search-item-type {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+}
+.search-item-type.creator { background: var(--primary); }
+.search-item-type.work { background: #6a8caf; }
+.search-item-main {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-item-main mark {
+  background: var(--accent);
+  color: var(--text);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.search-item-sub {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- 管理员编辑标记 ---------- */
+.admin-edit-bar {
+  display: none;
+  position: absolute;
+  top: 8px; right: 8px;
+  z-index: 6;
+  gap: 6px;
+  pointer-events: auto;
+}
+body.admin-mode .admin-edit-bar { display: flex; }
+body.admin-mode .card { cursor: default; }
+body.admin-mode .creatorsGrid.sortable .card { cursor: grab; }
+body.admin-mode .sortable .card[data-work-id] { cursor: grab; }
+
+/* ---------- 拖拽排序状态 ---------- */
+.card.dragging {
+  opacity: 0.35;
+  transform: scale(0.96);
+  box-shadow: none;
+  z-index: 999;
+  pointer-events: none;
+}
+.card.drag-over {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.admin-mini-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s var(--ease);
+  pointer-events: auto;
+}
+.admin-mini-btn:hover { background: #fff; transform: scale(1.1); }
+.admin-mini-btn.danger:hover { background: #fee; color: #e53e3e; }
+
+/* 添加按钮 */
+.admin-add-card {
+  display: none;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.25s var(--ease);
+}
+body.admin-mode .admin-add-card { display: flex; }
+.admin-add-card:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-4px);
+}
+.admin-add-card .plus { font-size: 32px; }
+
+body.admin-mode .view-header { position: relative; }
+.admin-add-bar {
+  display: none;
+  margin-bottom: 18px;
+}
+body.admin-mode .admin-add-bar { display: flex; }
+
+/* ---------- 列数切换控件 ---------- */
+.grid-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.grid-controls label {
+  font-weight: 500;
+}
+.grid-controls select {
+  padding: 4px 8px;
+}
+
+/* ---------- 列数切换图标 ---------- */
+.grid-switch {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.grid-option {
+  cursor: pointer;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.grid-option.active {
+  border-color: var(--primary);
+}
+.grid-icon {
+  display: inline-flex;
+}
+.grid-dot {
+  width: 10px;
+  height: 10px;
+  background: #555;
+  border-radius: 2px;
+}
+.grid-icon-5 {
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  grid-template-rows: repeat(2, 10px);
+  gap: 2px;
+}
+.grid-icon-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  grid-template-rows: repeat(2, 10px);
+  gap: 2px;
+}
+.grid-icon-1 {
+  display: grid;
+  grid-template-columns: repeat(1, 10px);
+  grid-template-rows: repeat(1, 10px);
+  gap: 2px;
+}
+.grid-icon-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 10px);
+  grid-template-rows: repeat(1, 10px);
+  gap: 2px;
+}
+.grid-icon-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  grid-template-rows: repeat(1, 10px);
+  gap: 2px;
+}
+.grid-icon-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 10px);
+  grid-template-rows: repeat(2, 10px);
+  gap: 2px;
+}

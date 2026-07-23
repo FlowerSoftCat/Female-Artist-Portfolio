@@ -1,0 +1,52 @@
+{
+  "site": {
+    "title": "Female Artist Portfolio",
+    "subtitle": "女演员作品浏览平台 — 登录管理员后可自定义本行",
+    "logo": "🎬",
+    "description": "登录管理员后可在设置面板中自定义站点标题、副标题、Logo 和简介。"
+  },
+  "admin": {
+    "passwordHash": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+    "hint": "默认密码：admin（登录后请在设置中修改）"
+  },
+  "appearance": {
+    "primaryColor": "#408c5d",
+    "accentColor": "#6380bb",
+    "cardRadius": 16,
+    "carouselInterval": 4000,
+    "favoriteCreators": [],
+    "sideCarouselCreators": [],
+    "sideCarouselWorks": [],
+    "sideCarouselMode": "multiple",
+    "workGridCols": 5,
+    "workDetailCols": "2",
+    "openInNewTab": true,
+    "remoteDataUrl": "",
+    "mediaBaseUrl": ""
+  },
+  "storage": {
+    "version": 1,
+    "dataKey": "yg_data",
+    "configKey": "yg_config"
+  },
+  "nav": {
+    "views": [
+      {
+        "id": "creators",
+        "label": "全部演员",
+        "type": "builtin"
+      },
+      {
+        "id": "works",
+        "label": "所有作品",
+        "type": "builtin"
+      },
+      {
+        "id": "tags",
+        "label": "全部标签",
+        "type": "builtin"
+      }
+    ],
+    "sectionHint": "选择所属板块（不选则默认归为「全部演员」）"
+  }
+}
